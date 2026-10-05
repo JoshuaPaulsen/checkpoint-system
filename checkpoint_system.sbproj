@@ -2,7 +2,7 @@
   "Title": "Checkpoint System",
   "Type": "library",
   "Org": "rwtrcsc",
-  "Ident": "checkpoint_system",
+  "Ident": "checkpointsystem",
   "Schema": 1,
   "IncludeSourceFiles": false,
   "Resources": null,

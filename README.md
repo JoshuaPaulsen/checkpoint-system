@@ -23,7 +23,7 @@ Add the package into the S&box editor:
 2. Navigate to the Asset Browser tab -> Find the cloud asset store
 3. Search for Checkpoint System from rwtrcsc
 
-https://sbox.game/rwtrcsc/checkpoint_system/
+https://sbox.game/rwtrcsc/checkpointsystem/
 ```
 
 Clone into your S&box project directory:
