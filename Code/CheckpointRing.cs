@@ -84,10 +84,11 @@ public sealed class CheckpointRing : Component
 
 	/// <summary>
 	/// A "player" object this machine controls. Progress is kept per machine, so other people's pawns do not count.
-	/// Nor do bots: the host spawns them on the network with no owner.
+	/// Nor do bots, if your game tags them "bot". Not by network owner: the host owns the bots it spawns, and its
+	/// own pawn can be without one.
 	/// </summary>
 	public static bool IsLocalPlayer( GameObject go )
-		=> go.Tags.Has( "player" ) && !go.IsProxy && (!go.Network.Active || go.Network.Owner is not null);
+		=> go.Tags.Has( "player" ) && !go.IsProxy && !go.Tags.Has( "bot" );
 
 	public void ResetCheckpoint()
 	{
