@@ -9,7 +9,7 @@ Place and manage checkpoints in your S&box game with a built-in editor tool. Lef
 Three pieces work together:
 
 - **`CheckpointPlacer`** — an editor tool (toolbar icon: `add_location`) that lets you left-click to place checkpoints in your scene. It auto-creates a `CheckpointManager` if one doesn't exist, and auto-increments the checkpoint index as you place each one.
-- **`CheckpointRing`** — the runtime component on each checkpoint. Detects any GameObject tagged `player` entering its radius and fires events. Supports sequential or free-order modes.
+- **`CheckpointRing`** — the runtime component on each checkpoint. Detects any GameObject tagged `player` that this machine controls entering its radius and fires events. Other players' pawns do not count: each machine keeps its own progress. **Bots:** the host drives them, so tag them `bot` as well as `player`, or they will run your checkpoints. Lobby System does this for its bots. Supports sequential or free-order modes.
 - **`CheckpointManager`** — singleton that tracks overall progress (`NextCheckpoint`), enforces sequential ordering, and exposes events your gamemode can subscribe to.
 
 ---

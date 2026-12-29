@@ -40,14 +40,12 @@ public sealed class CheckpointRing : Component
 	{
 		if ( _triggered ) return;
 
-		var player = Scene.GetAllObjects( true )
-			.FirstOrDefault( go => go.Tags.Has( "player" ) );
+		// Every "player" this machine drives, not the first one in the scene: that could be somebody else's
+		// pawn or a bot, and then nothing happened for the player who was really here.
+		bool reached = Scene.GetAllObjects( true ).Any( go => IsLocalPlayer( go )
+			&& Vector3.DistanceBetween( WorldPosition, go.WorldPosition ) < DetectionRadius );
 
-		if ( player == null ) return;
-
-		float dist = Vector3.DistanceBetween( WorldPosition, player.WorldPosition );
-
-		if ( dist >= DetectionRadius ) return;
+		if ( !reached ) return;
 
 		if ( IsFinishLine || IsLastCheckpoint )
 		{
@@ -83,6 +81,14 @@ public sealed class CheckpointRing : Component
 			OnCheckpointHit?.Invoke( CheckpointIndex );
 		}
 	}
+
+	/// <summary>
+	/// A "player" object this machine controls. Progress is kept per machine, so other people's pawns do not count.
+	/// Nor do bots, if your game tags them "bot". Not by network owner: the host owns the bots it spawns, and its
+	/// own pawn can be without one.
+	/// </summary>
+	public static bool IsLocalPlayer( GameObject go )
+		=> go.Tags.Has( "player" ) && !go.IsProxy && !go.Tags.Has( "bot" );
 
 	public void ResetCheckpoint()
 	{
