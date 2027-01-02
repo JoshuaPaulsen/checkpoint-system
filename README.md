@@ -16,23 +16,15 @@ Three pieces work together:
 
 ## Installation
 
-Add the package into the S&box editor:
+s&box no longer loads library projects (engine 26.12.26), so the code goes inside your game:
 
-```
-1. Select the Asset Browser tab in the S&box editor.
-2. Navigate to the Asset Browser tab -> Find the cloud asset store
-3. Search for Checkpoint System from rwtrcsc
+1. Get the source: `git clone https://github.com/JoshuaPaulsen/sbox-addon-checkpoint-system.git`
+2. Copy the `.cs` files in `Code` into your project's `Code/CheckpointSystem` folder.
+3. Copy `Editor/CheckpointPlacer.cs` into your project's `Editor` folder.
 
-https://sbox.game/rwtrcsc/checkpointsystem/
-```
+Open your project in S&box. The **Checkpoint Placer** tool will appear in the editor toolbar. To try the tool first, open `checkpoint_system.sbproj` itself.
 
-Clone into your S&box project directory:
-
-```
-git clone https://github.com/JoshuaPaulsen/sbox-addon-checkpoint-system.git
-```
-
-Open your project in S&box. The **Checkpoint Placer** tool will appear in the editor toolbar.
+The old `rwtrcsc.checkpointsystem` package on sbox.game is retired. If you have it in your `Libraries` folder, remove it after copying, or you will have every type twice.
 
 ---
 
@@ -43,7 +35,8 @@ Open your project in S&box. The **Checkpoint Placer** tool will appear in the ed
 3. Left-click anywhere in the scene — a checkpoint is placed at that position
 4. Repeat for each checkpoint. Indices are assigned automatically (`Checkpoint_0`, `Checkpoint_1`, etc.)
 5. To set a **finish line**, select the last `CheckpointRing` in the inspector and enable `Is Finish Line`
-6. Optionally assign a `Color Cube` (ModelRenderer) to `CheckpointManager` — it turns green when the player finishes
+6. Keep every checkpoint under the `CheckpointManager` object, where the tool puts them. The finish line counts only those
+7. Optionally assign a `Color Cube` (ModelRenderer) to `CheckpointManager` — it turns green when the player finishes
 
 ---
 
@@ -111,7 +104,6 @@ Set `Sequential = false` to allow checkpoints to be hit in any order — the fin
 ## Requirements
 
 - [S&box](https://sbox.game) (latest build)
-- .NET 8
 
 ---
 
@@ -119,7 +111,7 @@ Set `Sequential = false` to allow checkpoints to be hit in any order — the fin
 
 ```
 /
-├── Assets/scenes/           # Example scene
+├── Assets/checkpoint_system/ # Demo scene
 ├── Code/
 │   ├── CheckpointManager.cs # Singleton — tracks progress, exposes events
 │   └── CheckpointRing.cs    # Per-checkpoint component — proximity detection
